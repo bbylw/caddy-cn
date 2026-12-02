@@ -8,18 +8,18 @@ Caddy 官方文档的中文整理站。**根目录 `README.md` 是 Caddy 官方 
 - React 19（仅用于交互岛：启动日志、Caddyfile 工作台、协议时序、安装 tabs、主题切换）
 - Tailwind CSS v4（`@tailwindcss/vite`，CSS-first，无 tailwind.config）
 - Shiki 4（构建期高亮，`defaultColor: false` 双主题）
-- Bun
+- pnpm 12（Node.js 24+）
 
 ## 命令
 
 ```bash
-bun install          # 安装依赖
-bun run fonts        # 把 @fontsource-variable 的 woff2 复制到 public/fonts
-bun run icons        # 由 public/favicon*.svg 光栅化 PNG 图标集到 public/icons
-bun run dev          # 开发
-bun run build        # 构建到 dist/
-bunx astro check     # 类型与诊断
-bun run verify       # 硬断言验收（需先 build，并另开终端跑 node scripts/serve.mjs）
+pnpm install         # 安装依赖
+pnpm run fonts       # 把 @fontsource-variable 的 woff2 复制到 public/fonts
+pnpm run icons       # 由 public/favicon*.svg 光栅化 PNG 图标集到 public/icons
+pnpm run dev         # 开发
+pnpm run build       # 构建到 dist/
+pnpm exec astro check  # 类型与诊断
+pnpm run verify      # 硬断言验收（需先 build，并另开终端跑 node scripts/serve.mjs）
 node scripts/shot.mjs <path> <name>   # 截图，输出到 .shots/
 ```
 
@@ -31,7 +31,7 @@ node scripts/shot.mjs <path> <name>   # 截图，输出到 .shots/
 - 圆角：容器 `--radius-box` 12px，控件 `--radius-ctl` 8px，徽标全圆。
 - 分节用发丝线 `.band`；眉题 / 标注统一 `.mono`（Geist Mono，大写 + 字距）。
 - 字体自托管在 `public/fonts`（Geist / Geist Mono，latin + latin-ext 子集），中文回落系统字体栈，禁止引入 CDN。
-- 图标：`public/favicon.svg` 主题自适应（亮暗各用一组令牌色），PNG 集 / apple-touch / maskable 由 `bun run icons` 光栅化到 `public/icons` 并提交；改 SVG 后需重跑。
+- 图标：`public/favicon.svg` 主题自适应（亮暗各用一组令牌色），PNG 集 / apple-touch / maskable 由 `pnpm run icons` 光栅化到 `public/icons` 并提交；改 SVG 后需重跑。
 - 全站禁止 em dash / en dash，全角标点后不能断行（模板里的换行会渲染成空格）。
 
 ### 代码高亮

@@ -1,5 +1,5 @@
 // 硬断言验收：node scripts/verify.mjs
-// 需要先 bun run build，并另开终端跑 node scripts/serve.mjs。
+// 需要先 pnpm run build，并另开终端跑 node scripts/serve.mjs。
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -8,7 +8,7 @@ const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const BASE = process.env.BASE ?? 'http://127.0.0.1:8199';
 
 if (!existsSync(join(process.cwd(), 'dist'))) {
-  console.error('[verify] 缺少 dist/，请先 bun run build');
+  console.error('[verify] 缺少 dist/，请先 pnpm run build');
   process.exit(1);
 }
 

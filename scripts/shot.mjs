@@ -1,5 +1,5 @@
 // 截图脚本：node scripts/shot.mjs [path] [name]
-// 需要先 bun run build，并在另一个终端跑 node scripts/serve.mjs。
+// 需要先 pnpm run build，并在另一个终端跑 node scripts/serve.mjs。
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
