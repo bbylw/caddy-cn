@@ -41,7 +41,7 @@
     },
     "directive": {
       "name": "entity.name.function.directive.caddyfile",
-      "match": "(?:^|\\s)(respond|redir|redirect|rewrite|root|file_server|reverse_proxy|php_fastcgi|templates|encode|header|tls|log|basic_auth|request_body|uri|try_files|handle|handle_path|route|import|invoke|bind|push|metrics|abort|error|copy_response|copy_response_headers|vars|skip_log|trace|map|static_response|forward_auth|acme_server|file_server/browse|request_header|shutdown_delay)(?=\\s|$)"
+      "match": "(?:^|\\s)(respond|redir|redirect|rewrite|root|file_server|reverse_proxy|php_fastcgi|templates|encode|header|tls|log|log_level|basic_auth|request_body|uri|try_files|handle|handle_path|route|import|invoke|bind|push|metrics|abort|error|copy_response|copy_response_headers|vars|skip_log|trace|map|static_response|forward_auth|acme_server|file_server/browse|request_header|shutdown_delay)(?=\\s|$)"
     },
     "subdirective": {
       "name": "variable.other.subdirective.caddyfile",

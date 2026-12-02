@@ -83,7 +83,7 @@ sudo pacman -Syu caddy
 nix-env -iA nixpkgs.caddy
 
 # 带插件自建
-xcaddy build v2.10.0 \\
+xcaddy build v2.11.9 \\
   --with github.com/caddy-dns/cloudflare`,
     note: '官方包只含标准模块，需要第三方插件时用 xcaddy 构建。',
   },

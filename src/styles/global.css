@@ -496,6 +496,10 @@ html[data-theme='dark'] pre.astro-code span {
 .docs-body td code {
   white-space: nowrap;
 }
+.docs-body td code.wrap {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .docs-body tbody tr {
   transition: background-color 0.15s ease;
 }

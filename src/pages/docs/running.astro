@@ -83,7 +83,10 @@ WantedBy=multi-user.target`}
   <p>
     非 root 用户绑定 80、443 需要额外授权。Linux 上一条命令搞定：
   </p>
-  <CodeBlock code={`sudo setcap cap_net_bind_service=+ep ./caddy`} lang="bash" label="终端" />
+  <CodeBlock code={`sudo setcap cap_net_bind_service=+p ./caddy`} lang="bash" label="终端" />
+  <p>
+    从 v2.11.8 起用 <code>+p</code>：Caddy 只在真正绑定特权端口时才提升这项能力，因此在丢弃全部能力的环境里也能正常启动。更早的版本请继续用 <code>+ep</code>。
+  </p>
   <p>
     如果不想每次都输密码，可以用 <code>sudo visudo</code> 允许特定用户免密执行
     <code>setcap</code>。请谨慎对待这类授权。
@@ -104,6 +107,10 @@ WantedBy=multi-user.target`}
   <p>
     数据目录必须可写且持久，这是证书自动续期的前提。怀疑环境有问题时，用
     <code>caddy environ</code> 看 Caddy 实际拿到的环境变量。
+  </p>
+
+  <p>
+    如果 <code>HOME</code> 与 <code>XDG_DATA_HOME</code> 都无法确定，数据目录会回退到当前工作目录下的 <code>./caddy</code>。这种情况下文件服务器会自动隐藏该目录，证书和私钥不会被下载；但仍然建议设置 <code>HOME</code> 或 <code>XDG_DATA_HOME</code>，让数据目录有稳定、持久的位置。
   </p>
 
   <h2>防火墙</h2>

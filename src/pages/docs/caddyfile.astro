@@ -103,6 +103,23 @@ example2.com {
     块之外，指令的书写顺序不影响结果。
   </Note>
 
+  <h3>日志等级</h3>
+  <p>
+    v2.11.8 新增 <code>log_level</code> 指令，可以在启用 <code>log</code> 之后按匹配器调整访问日志条目的级别：
+  </p>
+  <CodeBlock
+    code={`example.com {
+	log
+	log_level /healthz DEBUG
+	reverse_proxy localhost:8080
+}`}
+    lang="caddyfile"
+    label="log_level"
+  />
+  <p>
+    默认情况下访问日志是 <code>INFO</code>，响应为 5xx 时是 <code>ERROR</code>。条目仍受日志器最低 <code>level</code> 限制，所以降到 <code>DEBUG</code> 的请求在默认级别下不会写入；多个 <code>log_level</code> 同时匹配时，最具体的路径生效。
+  </p>
+
   <h3>标记与引号</h3>
   <p>
     Caddyfile 先被词法分析成标记，标记之间用空白分隔。参数里带空格就要加引号，引号里再要引号可以转义，或者改用反引号：
@@ -141,6 +158,10 @@ respond \`{"foo":"bar"}\``}
   </p>
   <CodeBlock code={`{\$DOMAIN:localhost} {\n\t...\n}`} lang="caddyfile" label="环境变量" />
 
+  <Note title="NOP 与隐式 200">
+    访问日志里出现 <code>NOP</code>、<code>status</code> 为 <code>0</code> 的条目，说明请求走完了处理器链却没有处理器写响应，Go 随后隐式返回 200。常见原因是 <code>Host</code> 与配置的站点地址不匹配；要让服务器接受任意主机，用 <code>:80</code> 这类不带主机的地址。
+  </Note>
+
   <h2>匹配器</h2>
   <p>
     默认情况下，指令对全部请求生效。请求匹配器用来按条件筛选请求，只有支持匹配器的指令才有匹配器标记：
@@ -152,6 +173,19 @@ root @post       /var/www   # 只匹配名为 @post 的命名匹配器`}
     lang="caddyfile"
     label="匹配器"
   />
+
+  <p>
+    匹配器也可以按连接状态筛选：<code>tls</code> 匹配任何走 TLS 的请求，<code>tls early_data</code> 只匹配 QUIC 0-RTT 早数据。早数据可能被重放，通常直接回 425：
+  </p>
+  <CodeBlock
+    code={`@early_data tls early_data
+respond @early_data 425 "Too Early"`}
+    lang="caddyfile"
+    label="tls 匹配器"
+  />
+  <p>
+    在 <code>expression</code> 里写正则时，用 CEL 原始字符串（前缀 <code>r</code>），例如 <code>path_regexp(r'^/bar\b')</code>，反斜杠才会原样传给正则。
+  </p>
 
   <h2>占位符</h2>
   <p>
@@ -176,6 +210,10 @@ root @post       /var/www   # 只匹配名为 @post 的命名匹配器`}
       }
     </tbody>
   </table>
+
+  <p>
+    全局占位符在任何上下文都可用，例如 <code>{"{time.now.rfc3339}"}</code> 给出 RFC 3339 格式的当前时间，可以直接用作 HTML <code>&lt;time&gt;</code> 元素的 <code>datetime</code> 值。
+  </p>
 
   <h2>片段</h2>
   <p>用圆括号包住名字定义一个片段，然后随处 <code>import</code> 复用：</p>

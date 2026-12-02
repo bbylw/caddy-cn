@@ -108,7 +108,7 @@ go build`}
     <a href="https://github.com/caddyserver/xcaddy" target="_blank" rel="noreferrer">xcaddy</a>：
   </p>
   <CodeBlock
-    code={`xcaddy build v2.10.0 \\
+    code={`xcaddy build v2.11.9 \\
   --with github.com/caddy-dns/cloudflare \\
   --with github.com/mholt/caddy-l4`}
     lang="bash"
@@ -127,7 +127,7 @@ go build`}
       <tr><td>Gentoo</td><td><code>emerge www-servers/caddy</code></td></tr>
       <tr><td>Termux</td><td><code>pkg install caddy</code></td></tr>
       <tr><td>NixOS</td><td>包 <code>caddy</code>，模块 <code>services.caddy</code></td></tr>
-      <tr><td>Ansible</td><td><code>ansible-galaxy install nvjacobo.caddy</code></td></tr>
+      <tr><td>Ansible</td><td><code class="wrap">ansible-galaxy role install sebdanielsson.xcaddy</code>（带插件）<br /><code class="wrap">ansible-galaxy install nvjacobo.caddy</code>（发行版仓库）</td></tr>
       <tr><td>Webi</td><td><code>curl -sS https://webi.sh/caddy | sh</code></td></tr>
     </tbody>
   </table>
